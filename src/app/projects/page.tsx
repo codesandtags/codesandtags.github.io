@@ -20,7 +20,7 @@ const projects: Project[] = [
       'https://raw.githubusercontent.com/codesandtags/dark-mode-extension/refs/heads/main/assets/small-promo-tile.png',
     keywords: ['Google Chrome Extension', 'JavaScript'],
     metrics: [
-      { icon: 'Users', value: '~800', label: 'weekly active users' },
+      { icon: 'Users', value: '1,050', label: 'weekly users (Dec 2026)' },
       { icon: 'Download', value: '2K+', label: 'installs' },
     ],
     links: [
