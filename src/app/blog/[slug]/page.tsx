@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       title,
       description,
-      url: `https://codesandtags.github.io/blog/${slug}`,
+      url: `/blog/${slug}`,
       publishedTime: date,
       modifiedTime: updatedAt,
       authors: ['Edwin Torres'],

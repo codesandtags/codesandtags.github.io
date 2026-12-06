@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { absoluteUrl } from '@/config/site'
 
 export const dynamic = 'force-static'
 
@@ -9,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/private/', '/admin/'],
     },
-    sitemap: 'https://codesandtags.io/sitemap.xml',
+    sitemap: absoluteUrl('/sitemap.xml'),
+    host: absoluteUrl('/'),
   }
 }

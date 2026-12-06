@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Blog | codesandtags',
     description:
       'Thoughts on software architecture, engineering leadership, and ultralearning by Edwin Torres.',
-    url: 'https://codesandtags.github.io/blog',
+    url: '/blog',
   },
   twitter: {
     card: 'summary_large_image',

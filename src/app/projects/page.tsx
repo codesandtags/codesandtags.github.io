@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import * as LucideIcons from 'lucide-react'
+import type { Metadata } from 'next'
 import type { Project } from '@/types/project'
 
 // Helper function to dynamically get Lucide icons
@@ -98,6 +99,13 @@ const projects: Project[] = [
 
   // Add more projects here
 ]
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description:
+    'Open-source projects and tools by Edwin Torres: software architecture, frontend platforms and developer experience.',
+  alternates: { canonical: '/projects' },
+}
 
 export default function ProjectsPage() {
   return (

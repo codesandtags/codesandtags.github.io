@@ -8,6 +8,7 @@ import { Inter } from 'next/font/google'
 import Script from 'next/script'
 
 import Navbar from '@/components/ui/Navbar'
+import { SITE_URL, absoluteUrl } from '@/config/site'
 import './globals.css'
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'G-37QWK3HRDK'
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     'Web Development',
     'codesandtags',
   ],
-  authors: [{ name: 'Edwin Torres', url: 'https://codesandtags.github.io' }],
+  authors: [{ name: 'Edwin Torres', url: SITE_URL }],
   creator: 'Edwin Torres',
   publisher: 'codesandtags',
   formatDetection: {
@@ -54,14 +55,11 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://codesandtags.github.io'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://codesandtags.github.io',
+    url: '/',
     title: 'Edwin Torres - Principal Full-Stack Engineer & Software Architect',
     description:
       'Edwin Torres is a Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning. Expert in React, Angular, Next.js, TypeScript, and Micro Frontend Architecture.',
@@ -93,9 +91,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  verification: {
-    google: 'your-google-verification-code', // Replace with actual verification code
   },
 }
 
@@ -134,8 +129,8 @@ export default function RootLayout({
             '@type': 'Person',
             name: 'Edwin Torres',
             alternateName: 'codesandtags',
-            url: 'https://codesandtags.github.io',
-            image: 'https://codesandtags.github.io/img/profile-v1.webp',
+            url: SITE_URL,
+            image: absoluteUrl('/img/profile-v1.webp'),
             description:
               'Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning',
             jobTitle: 'Principal Full-Stack Engineer',

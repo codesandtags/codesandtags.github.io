@@ -23,11 +23,12 @@ export const metadata: Metadata = {
     'Web Development',
     'codesandtags',
   ],
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Edwin Torres - Principal Full-Stack Engineer & Software Architect',
     description:
       'Edwin Torres is a Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning. Expert in React, Angular, Next.js, TypeScript, and Micro Frontend Architecture.',
-    url: 'https://codesandtags.github.io',
+    url: '/',
     images: [
       {
         url: '/img/profile-v1.webp',

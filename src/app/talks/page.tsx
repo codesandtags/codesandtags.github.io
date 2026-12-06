@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Calendar, MapPin, Users, ExternalLink, Clock } from 'lucide-react'
 
 interface Talk {
@@ -123,6 +124,13 @@ const formatDate = (dateString: string) => {
 
 const upcomingTalks = talks.filter((talk) => talk.status === 'upcoming')
 const pastTalks = talks.filter((talk) => talk.status === 'past')
+
+export const metadata: Metadata = {
+  title: 'Talks',
+  description:
+    'Talks and speaking engagements by Edwin Torres on software architecture, micro frontends and engineering careers.',
+  alternates: { canonical: '/talks' },
+}
 
 export default function TalksPage() {
   return (
