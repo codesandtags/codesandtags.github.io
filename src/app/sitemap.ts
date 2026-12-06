@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/markdown'
+import { SITE_URL } from '@/config/site'
 
 export const dynamic = 'force-static'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://codesandtags.github.io'
+  const baseUrl = SITE_URL
 
   // Static routes
   const staticRoutes: MetadataRoute.Sitemap = [

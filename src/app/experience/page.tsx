@@ -16,11 +16,12 @@ export const metadata: Metadata = {
     'React Developer Portfolio',
     'Toronto Software Engineer',
   ],
+  alternates: { canonical: '/experience' },
   openGraph: {
     title: 'Professional Experience - Edwin Torres',
     description:
       "Explore Edwin Torres' professional journey as a Principal Full-Stack Engineer at Questrade, Technical Lead at Scotiabank, and Software Architect.",
-    url: 'https://codesandtags.github.io/experience',
+    url: '/experience',
   },
   twitter: {
     title: 'Professional Experience - Edwin Torres',

@@ -8,6 +8,7 @@ import { Inter } from 'next/font/google'
 import Script from 'next/script'
 
 import Navbar from '@/components/ui/Navbar'
+import { BRAND, DEFAULT_TITLE, SITE_URL, absoluteUrl } from '@/config/site'
 import './globals.css'
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'G-37QWK3HRDK'
@@ -25,28 +26,12 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Edwin Torres - Principal Full-Stack Engineer & Software Architect',
-    template: '%s | Edwin Torres - codesandtags',
+    default: DEFAULT_TITLE,
+    template: '%s | Edwin Torres · codesandtags',
   },
-  description:
-    'Edwin Torres is a Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning. Expert in React, Angular, Next.js, TypeScript, and Micro Frontend Architecture. Based in Toronto, Canada.',
-  keywords: [
-    'Edwin Torres',
-    'Principal Full-Stack Engineer',
-    'Software Architect',
-    'React Developer',
-    'Angular Developer',
-    'Next.js',
-    'TypeScript',
-    'Micro Frontend',
-    'Questrade',
-    'Scotiabank',
-    'Toronto Developer',
-    'Ultralearning',
-    'Web Development',
-    'codesandtags',
-  ],
-  authors: [{ name: 'Edwin Torres', url: 'https://codesandtags.github.io' }],
+  description: BRAND.description,
+  keywords: [...BRAND.keywords],
+  authors: [{ name: 'Edwin Torres', url: SITE_URL }],
   creator: 'Edwin Torres',
   publisher: 'codesandtags',
   formatDetection: {
@@ -54,32 +39,27 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://codesandtags.github.io'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://codesandtags.github.io',
-    title: 'Edwin Torres - Principal Full-Stack Engineer & Software Architect',
-    description:
-      'Edwin Torres is a Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning. Expert in React, Angular, Next.js, TypeScript, and Micro Frontend Architecture.',
+    url: '/',
+    title: DEFAULT_TITLE,
+    description: BRAND.description,
     siteName: 'codesandtags',
     images: [
       {
         url: '/img/profile-v1.webp',
         width: 1200,
         height: 630,
-        alt: 'Edwin Torres - Principal Full-Stack Engineer',
+        alt: 'Edwin Torres, Principal Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Edwin Torres - Principal Full-Stack Engineer & Software Architect',
-    description:
-      'Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning. Expert in React, Angular, Next.js, TypeScript.',
+    title: DEFAULT_TITLE,
+    description: BRAND.description,
     images: ['/img/profile-v1.webp'],
     creator: '@codesandtags',
   },
@@ -93,9 +73,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  verification: {
-    google: 'your-google-verification-code', // Replace with actual verification code
   },
 }
 
@@ -134,10 +111,9 @@ export default function RootLayout({
             '@type': 'Person',
             name: 'Edwin Torres',
             alternateName: 'codesandtags',
-            url: 'https://codesandtags.github.io',
-            image: 'https://codesandtags.github.io/img/profile-v1.webp',
-            description:
-              'Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning',
+            url: SITE_URL,
+            image: absoluteUrl('/img/profile-v1.webp'),
+            description: BRAND.description,
             jobTitle: 'Principal Full-Stack Engineer',
             worksFor: {
               '@type': 'Organization',
@@ -155,13 +131,15 @@ export default function RootLayout({
               'https://calendly.com/codesandtags',
             ],
             knowsAbout: [
+              'Software Architecture',
+              'System Design',
+              'Applied AI',
+              'AI Agents',
+              'Micro Frontend Architecture',
+              'Real-time Data',
+              'TypeScript',
               'React',
               'Next.js',
-              'TypeScript',
-              'Micro Frontend Architecture',
-              'Web Development',
-              'Software Architecture',
-              'Ultralearning',
             ],
             alumniOf: ['Scotiabank', 'HelloFresh'],
             hasOccupation: {
