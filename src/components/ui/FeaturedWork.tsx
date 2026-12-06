@@ -65,7 +65,7 @@ const HANDLE_POSITIONS = [
 
 export default function FeaturedWork() {
   return (
-    <CodeCanvas className="border-t border-ct-line py-20" aria-labelledby="featured-work-title">
+    <CodeCanvas className="pb-20 pt-8" aria-labelledby="featured-work-title">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-5xl">
           <header className="mb-12 text-center">

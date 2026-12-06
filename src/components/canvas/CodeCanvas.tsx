@@ -37,6 +37,30 @@ export function CodeCanvas({
 }: CodeCanvasProps) {
   const rootRef = useRef<HTMLElement>(null)
   const readoutRef = useRef<HTMLSpanElement>(null)
+  const gridOffsetRef = useRef({ x: 0, y: 0 })
+
+  // Anchor the dot grid to the document origin instead of each section, so
+  // stacked canvases (Hero + Featured Work) read as one continuous surface
+  // with no seam. Recomputed whenever the page layout changes size.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    const align = () => {
+      const rect = root.getBoundingClientRect()
+      const mod = (n: number) => ((n % GRID_PX) + GRID_PX) % GRID_PX
+      const gx = mod(rect.left + window.scrollX)
+      const gy = mod(rect.top + window.scrollY)
+      gridOffsetRef.current = { x: gx, y: gy }
+      root.style.setProperty('--gx', `${gx}px`)
+      root.style.setProperty('--gy', `${gy}px`)
+    }
+
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(document.body)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const root = rootRef.current
@@ -56,8 +80,9 @@ export function CodeCanvas({
       root.style.setProperty('--cy', `${y}px`)
       const readout = readoutRef.current
       if (readout) {
-        const ln = Math.floor(y / GRID_PX) + 1
-        const col = Math.floor(x / GRID_PX) + 1
+        const { x: gx, y: gy } = gridOffsetRef.current
+        const ln = Math.floor((y + gy) / GRID_PX) + 1
+        const col = Math.floor((x + gx) / GRID_PX) + 1
         readout.textContent = `Ln ${ln}, Col ${col}`
       }
     }
