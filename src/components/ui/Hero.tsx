@@ -1,5 +1,3 @@
-'use client'
-import React from 'react'
 import {
   Github,
   Linkedin,
@@ -11,29 +9,15 @@ import {
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { CodeCanvas } from '@/components/canvas/CodeCanvas'
 import { BRAND } from '@/config/site'
-import styles from './Hero.module.css'
 
 export default function Hero() {
-  const [mousePosition, setMousePosition] = React.useState({ x: 0, y: 0 })
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    setMousePosition({
-      x: e.clientX,
-      y: e.clientY,
-    })
-  }
-
   return (
-    <div
-      className={`relative pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-48 md:pb-24 ${styles.beforeGradient}`}
-      onMouseMove={handleMouseMove}
-      style={
-        {
-          '--mouse-x': `${mousePosition.x}px`,
-          '--mouse-y': `${mousePosition.y}px`,
-        } as React.CSSProperties
-      }
+    <CodeCanvas
+      variant="ambient"
+      className="pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-48 md:pb-24"
+      aria-label="Introduction"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -121,6 +105,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-    </div>
+    </CodeCanvas>
   )
 }

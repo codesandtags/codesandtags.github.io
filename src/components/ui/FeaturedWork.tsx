@@ -1,14 +1,23 @@
-import React from 'react'
-import { Calendar, ExternalLink, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
+import { CodeCanvas } from '@/components/canvas/CodeCanvas'
+
+/** Content pillars from the brand book (marca/pilares.md). */
+type Pillar = 'architecture' | 'ai' | 'career'
 
 interface FeaturedItem {
   title: string
   description: string
-  type: 'project' | 'blog' | 'talk' | 'learning'
-  link: string
-  date?: string
-  isExternal?: boolean
+  pillar: Pillar
+  href: string
+  period: string
+}
+
+const PILLAR_STYLES: Record<Pillar, { label: string; className: string }> = {
+  architecture: { label: 'architecture', className: 'bg-ct-teal text-ct-ink-on-teal' },
+  ai: { label: 'applied-ai', className: 'bg-ct-ember text-ct-on-signal' },
+  career: { label: 'career', className: 'bg-ct-signal text-ct-on-signal' },
 }
 
 const featuredItems: FeaturedItem[] = [
@@ -16,145 +25,115 @@ const featuredItems: FeaturedItem[] = [
     title: 'Principal Full-Stack Engineer at Questrade',
     description:
       'Driving architectural strategy and development using Micro Frontends and Angular.',
-    type: 'project',
-    link: '/experience',
-    date: '2026 - Present',
-    isExternal: false,
+    pillar: 'career',
+    href: '/experience',
+    period: '2026 – present',
   },
   {
     title: 'Senior Frontend Developer at HelloFresh',
     description:
       'Leading frontend development for Factor Form in the US Market, driving end-to-end development of critical features.',
-    type: 'project',
-    link: '/experience',
-    date: '2025 - 2026',
-    isExternal: false,
+    pillar: 'career',
+    href: '/experience',
+    period: '2025 – 2026',
   },
   {
     title: 'Micro Frontend Architecture Implementation',
     description:
       'Successfully integrated Micro Frontend architecture into seven key applications, achieving 40% reduction in development time.',
-    type: 'project',
-    link: '/experience',
-    date: '2017 - 2021',
-    isExternal: false,
+    pillar: 'architecture',
+    href: '/experience',
+    period: '2017 – 2021',
   },
   {
     title: 'Backstage on Anthos Implementation',
     description:
       'Enhanced Developer Experience for 200+ engineers globally, resulting in 20% increase in developer productivity.',
-    type: 'project',
-    link: '/experience',
-    date: '2021 - 2024',
-    isExternal: false,
+    pillar: 'architecture',
+    href: '/experience',
+    period: '2021 – 2024',
   },
 ]
 
-const getTypeIcon = (type: FeaturedItem['type']) => {
-  switch (type) {
-    case 'project':
-      return '🚀'
-    case 'blog':
-      return '📝'
-    case 'talk':
-      return '🎤'
-    case 'learning':
-      return '📚'
-    default:
-      return '💼'
-  }
-}
-
-const getTypeColor = (type: FeaturedItem['type']) => {
-  switch (type) {
-    case 'project':
-      return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-    case 'blog':
-      return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-    case 'talk':
-      return 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200'
-    case 'learning':
-      return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200'
-    default:
-      return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-  }
-}
+/** Figma-style selection handles shown on hover/focus. */
+const HANDLE_POSITIONS = [
+  '-left-[3px] -top-[3px]',
+  '-right-[3px] -top-[3px]',
+  '-left-[3px] -bottom-[3px]',
+  '-right-[3px] -bottom-[3px]',
+] as const
 
 export default function FeaturedWork() {
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-900/50">
+    <CodeCanvas className="border-t border-ct-line py-20" aria-labelledby="featured-work-title">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Featured Work</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        <div className="mx-auto max-w-5xl">
+          <header className="mb-12 text-center">
+            <p className="mb-3 font-mono text-sm text-ct-signal-text">
+              {'// featured work'}
+            </p>
+            <h2 id="featured-work-title" className="mb-4 text-3xl font-bold text-ct-ink">
+              Featured Work
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-ct-ink-muted">
               Architecture decisions at scale, the systems behind them and what
               they changed
             </p>
-          </div>
+          </header>
 
-          {/* Featured Items Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {featuredItems.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <span
-                    className={`px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(
-                      item.type
-                    )}`}
+          <ul className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredItems.map((item) => {
+              const pillar = PILLAR_STYLES[item.pillar]
+              return (
+                <li key={item.title} className="flex">
+                  <Link
+                    href={item.href}
+                    className="group relative flex w-full cursor-pointer flex-col rounded-ct-md border border-ct-line bg-ct-surface/95 p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ct-signal focus-visible:border-ct-signal focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    {getTypeIcon(item.type)}{' '}
-                    {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
-                  </span>
-                  {item.isExternal ? (
-                    <ExternalLink className="h-4 w-4 text-gray-400" />
-                  ) : (
-                    <ArrowRight className="h-4 w-4 text-gray-400" />
-                  )}
-                </div>
+                    {HANDLE_POSITIONS.map((pos) => (
+                      <span
+                        key={pos}
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute ${pos} h-[6px] w-[6px] border border-ct-signal bg-ct-ground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100`}
+                      />
+                    ))}
 
-                <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">
-                  {item.title}
-                </h3>
+                    <div className="mb-4 flex items-center justify-between gap-3 font-mono text-xs">
+                      <span className={`rounded-full px-2.5 py-1 font-medium ${pillar.className}`}>
+                        {pillar.label}
+                      </span>
+                      <span className="text-ct-ink-muted">{item.period}</span>
+                    </div>
 
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-                  {item.description}
-                </p>
+                    <h3 className="mb-2 text-lg font-semibold text-ct-ink">{item.title}</h3>
+                    <p className="mb-6 text-sm leading-relaxed text-ct-ink-muted">
+                      {item.description}
+                    </p>
 
-                {item.date && (
-                  <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
-                    <Calendar className="h-3 w-3" />
-                    {item.date}
-                  </div>
-                )}
+                    <span className="mt-auto inline-flex items-center gap-2 font-mono text-sm text-ct-signal-text">
+                      learn more
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
 
-                <Link
-                  href={item.link}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                >
-                  Learn more
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          {/* Call to Action */}
           <div className="text-center">
             <Link
               href="/experience"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              View Full Experience
-              <ArrowRight className="h-4 w-4" />
+              View full experience
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </div>
-    </section>
+    </CodeCanvas>
   )
 }

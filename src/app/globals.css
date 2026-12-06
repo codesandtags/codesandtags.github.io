@@ -6,6 +6,141 @@ body {
   font-family: Poppins, Arial, Helvetica, sans-serif;
 }
 
+/* ── Brand tokens (source: brand repo marca/design-system/tokens.json) ───── */
+@layer base {
+  :root {
+    --ct-ground: #0a0a0b;
+    --ct-surface: #17171a;
+    --ct-surface-rgb: 23 23 26;
+    --ct-line: #2e2e33;
+    --ct-ink: #fafaf7;
+    --ct-ink-muted: #a1a1aa;
+    --ct-signal: #f5df49;
+    --ct-signal-text: #f5df49;
+    --ct-on-signal: #0a0a0b;
+    --ct-ember: #e8913f;
+    --ct-coral: #d64554;
+    --ct-teal: #2a5b65;
+    --ct-ink-on-teal: #fafaf7;
+    --ct-leaf: #489b56;
+    --ct-radius-sm: 6px;
+    --ct-radius-md: 12px;
+    --ct-radius-lg: 24px;
+    --ct-grid: 24px; /* keep in sync with GRID_PX in CodeCanvas.tsx */
+  }
+}
+
+/* ── Code canvas: dotted grid + signal spotlight + editor readout ────────── */
+@layer components {
+  .ct-canvas {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--ct-ground);
+    background-image: radial-gradient(var(--ct-line) 1.2px, transparent 1.6px);
+    background-size: var(--ct-grid) var(--ct-grid);
+  }
+
+  .ct-canvas--editor {
+    /* Signal crosshair with a gap, like a design-tool insertion cursor */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg stroke='%230A0A0B' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M12 2v6M12 16v6M2 12h6M16 12h6'/%3E%3C/g%3E%3Cg stroke='%23F5DF49' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v6M12 16v6M2 12h6M16 12h6'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23F5DF49'/%3E%3C/svg%3E")
+        12 12,
+      crosshair;
+  }
+
+  /* Spotlight and glow are fixed-size layers moved with transform only, so
+     each pointer frame is a compositor move, not a repaint of the section.
+     The spot counter-shifts its background so the lit dots stay on the grid. */
+  .ct-canvas-spot,
+  .ct-canvas-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+    will-change: transform;
+  }
+
+  .ct-canvas-spot {
+    --spot: 320px;
+    z-index: -1;
+    width: var(--spot);
+    height: var(--spot);
+    transform: translate3d(
+      calc(var(--cx, 50%) - var(--spot) / 2),
+      calc(var(--cy, 50%) - var(--spot) / 2),
+      0
+    );
+    background-image: radial-gradient(var(--ct-signal) 1.4px, transparent 1.8px);
+    background-size: var(--ct-grid) var(--ct-grid);
+    background-position: calc(var(--spot) / 2 - var(--cx, 0px))
+      calc(var(--spot) / 2 - var(--cy, 0px));
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+
+  .ct-canvas-glow {
+    --glow: 640px;
+    z-index: -2;
+    width: var(--glow);
+    height: var(--glow);
+    transform: translate3d(
+      calc(var(--cx, 50%) - var(--glow) / 2),
+      calc(var(--cy, 50%) - var(--glow) / 2),
+      0
+    );
+    background: radial-gradient(closest-side, rgb(232 145 63 / 0.14), transparent);
+  }
+
+  .ct-canvas[data-active] .ct-canvas-spot {
+    opacity: 0.85;
+  }
+
+  .ct-canvas--ambient[data-active] .ct-canvas-spot {
+    opacity: 0.55;
+  }
+
+  .ct-canvas--ambient[data-active] .ct-canvas-glow {
+    opacity: 1;
+  }
+
+  .ct-canvas-readout {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    pointer-events: none;
+    padding: 2px 6px;
+    border: 1px solid var(--ct-line);
+    border-radius: var(--ct-radius-sm);
+    background: rgb(var(--ct-surface-rgb) / 0.85);
+    color: var(--ct-ink-muted);
+    font: 500 11px/1.4 ui-monospace, 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(calc(var(--cx, 0px) + 16px), calc(var(--cy, 0px) + 16px), 0);
+    transition: opacity 150ms ease-out;
+  }
+
+  .ct-canvas[data-active] .ct-canvas-readout:not(:empty) {
+    opacity: 1;
+  }
+
+  /* Over an interactive card the readout would cover content: hide it. */
+  .ct-canvas:has(a:hover) .ct-canvas-readout {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ct-canvas-spot,
+    .ct-canvas-glow,
+    .ct-canvas-readout {
+      transition: none;
+    }
+  }
+}
+
 @layer base {
   /* Light Theme */
   :root {

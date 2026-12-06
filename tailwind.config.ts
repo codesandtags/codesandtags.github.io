@@ -13,6 +13,22 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
+  			// Brand tokens (marca/design-system/tokens.json). P1 maps shadcn vars onto these.
+  			ct: {
+  				ground: 'var(--ct-ground)',
+  				surface: 'rgb(var(--ct-surface-rgb) / <alpha-value>)',
+  				line: 'var(--ct-line)',
+  				ink: 'var(--ct-ink)',
+  				'ink-muted': 'var(--ct-ink-muted)',
+  				signal: 'var(--ct-signal)',
+  				'signal-text': 'var(--ct-signal-text)',
+  				'on-signal': 'var(--ct-on-signal)',
+  				ember: 'var(--ct-ember)',
+  				coral: 'var(--ct-coral)',
+  				teal: 'var(--ct-teal)',
+  				'ink-on-teal': 'var(--ct-ink-on-teal)',
+  				leaf: 'var(--ct-leaf)'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -55,6 +71,9 @@ const config: Config = {
   			}
   		},
   		borderRadius: {
+  			'ct-sm': 'var(--ct-radius-sm)',
+  			'ct-md': 'var(--ct-radius-md)',
+  			'ct-lg': 'var(--ct-radius-lg)',
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
