@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next'
+import { BRAND } from '@/config/site'
 
 export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Edwin Torres - Principal Full-Stack Engineer',
-    short_name: 'Edwin Torres',
-    description:
-      'Principal Full-Stack Engineer at Questrade, Software Architect, and advocate for ultralearning',
+    name: 'codesandtags · Edwin Torres',
+    short_name: 'codesandtags',
+    description: BRAND.tagline,
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',

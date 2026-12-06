@@ -89,8 +89,8 @@ export default function FeaturedWork() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Featured Work</h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              A glimpse into my recent professional achievements and ongoing
-              projects
+              Architecture decisions at scale, the systems behind them and what
+              they changed
             </p>
           </div>
 

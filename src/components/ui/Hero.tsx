@@ -11,6 +11,7 @@ import {
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { BRAND } from '@/config/site'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -46,17 +47,17 @@ export default function Hero() {
             blurDataURL="/img/profile-v2-blur.webp"
           />
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-primary">
-            Edwin Torres
+          <p className="text-sm sm:text-base font-medium tracking-wide text-muted-foreground">
+            {BRAND.author} · {BRAND.role}
+          </p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-primary">
+            {BRAND.tagline}
           </h1>
-          <p className="mt-4 mb-6 sm:mt-6 sm:mb-8 text-base sm:text-lg md:text-xl leading-7 sm:leading-8 text-muted-foreground max-w-xs sm:max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-0">
-            👋 Hi there! I build scalable solutions using modern{' '}
-            <strong className="text-foreground">Web Development</strong> and{' '}
-            <strong className="text-foreground">Software Architecture</strong>.
-            As a <strong className="text-foreground">lifelong-learner</strong> ,
-            my greatest joy is{' '}
-            <strong className="text-foreground">mentoring people</strong> and
-            empowering the next generation of tech talent.
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl leading-7 sm:leading-8 text-muted-foreground max-w-xs sm:max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-0">
+            {BRAND.subtitle}
+          </p>
+          <p className="mt-3 mb-6 sm:mb-8 text-sm sm:text-base font-medium text-foreground">
+            {BRAND.socialProof}
           </p>
 
           {/* CTA Buttons */}
@@ -68,13 +69,13 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all text-md"
             >
               <Calendar className="h-5 w-5" />
-              Let&apos;s Talk
+              Book a mentoring session
             </a>
             <Link
               href="/projects"
               className="inline-flex items-center gap-2 text-md font-medium leading-6 text-foreground hover:text-primary transition-colors"
             >
-              View My Work
+              View my projects
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
@@ -111,11 +112,11 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Availability Status: Commented until January 2026 */}
+          {/* Availability status */}
           <div className="mt-8 flex items-center justify-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-green-100 dark:bg-green-900/20 px-4 py-2 text-sm font-medium text-green-800 dark:text-green-200">
               <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
-              Available for talks and consulting
+              Open for mentoring, talks and consulting
             </div>
           </div>
         </div>
