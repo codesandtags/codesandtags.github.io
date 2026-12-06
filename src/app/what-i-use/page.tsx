@@ -30,11 +30,12 @@ export const metadata: Metadata = {
     'Developer Workflow',
     'codesandtags Tools',
   ],
+  alternates: { canonical: '/what-i-use' },
   openGraph: {
     title: "What I Use - Edwin Torres' Development Setup",
     description:
       "Discover the tools, hardware, and software that power Edwin Torres' daily workflow as a Senior Frontend Developer.",
-    url: 'https://codesandtags.github.io/what-i-use',
+    url: '/what-i-use',
   },
   twitter: {
     title: "What I Use - Edwin Torres' Development Setup",

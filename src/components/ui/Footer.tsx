@@ -1,5 +1,6 @@
 import React from 'react'
 import { Github, Linkedin, Youtube, Calendar } from 'lucide-react'
+import { BRAND } from '@/config/site'
 
 export default function Footer() {
   return (
@@ -43,8 +44,7 @@ export default function Footer() {
           {/* Copyright Text */}
           <div className="text-center">
             <p className="text-xs sm:text-sm leading-5 text-muted-foreground">
-              &copy; {new Date().getFullYear()} Codes and Tags. All rights
-              reserved.
+              &copy; {new Date().getFullYear()} Codes and Tags · {BRAND.tagline}
             </p>
           </div>
         </div>

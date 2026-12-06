@@ -18,7 +18,7 @@ jobs:
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20 # Ensure it matches what you use in Vercel
+          node-version-file: package.json # reads volta.node (22.12.0)
           cache: 'npm' # Or 'pnpm' / 'yarn' if you use that
 
       - name: 📦 Install Dependencies

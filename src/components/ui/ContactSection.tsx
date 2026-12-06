@@ -6,11 +6,10 @@ export default function ContactSection() {
     <section className="py-16 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Let&apos;s Work Together</h2>
+          <h2 className="text-3xl font-bold mb-4">Let&apos;s talk architecture</h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            I&apos;m always interested in new opportunities and exciting projects.
-            Whether you&apos;re looking for a developer to join your team or need
-            help with a specific project, I&apos;d love to hear from you.
+            Mentoring, a talk for your team or a second opinion on an
+            architecture decision. Book a call or drop me a line.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -21,10 +20,10 @@ export default function ContactSection() {
                   <Calendar className="h-6 w-6 text-primary" />
                 </div>
               </div>
-              <h3 className="text-lg font-semibold mb-2">Book a Meeting</h3>
+              <h3 className="text-lg font-semibold mb-2">Book a call</h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                Schedule a call to discuss your project, collaboration
-                opportunities, or just to chat about technology
+                30 minutes on software architecture, applied AI or your path
+                to Staff+.
               </p>
               <a
                 href="https://calendly.com/codesandtags"
@@ -33,7 +32,7 @@ export default function ContactSection() {
                 className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
               >
                 <Calendar className="h-4 w-4" />
-                Schedule Meeting
+                Schedule a call
               </a>
             </div>
 
@@ -44,16 +43,16 @@ export default function ContactSection() {
                   <Mail className="h-6 w-6 text-primary" />
                 </div>
               </div>
-              <h3 className="text-lg font-semibold mb-2">Email Me</h3>
+              <h3 className="text-lg font-semibold mb-2">Email me</h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                For project inquiries, collaborations, or just to say hello
+                For collaborations, talks or just to say hello.
               </p>
               <a
                 href="mailto:codesandtags@gmail.com"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
               >
                 <Mail className="h-4 w-4" />
-                Send Email
+                Send an email
               </a>
             </div>
           </div>
