@@ -39,6 +39,8 @@ body {
     background-color: var(--ct-ground);
     background-image: radial-gradient(var(--ct-line) 1.2px, transparent 1.6px);
     background-size: var(--ct-grid) var(--ct-grid);
+    /* --gx/--gy (set by CodeCanvas) anchor the grid to the document origin */
+    background-position: calc(-1 * var(--gx, 0px)) calc(-1 * var(--gy, 0px));
   }
 
   .ct-canvas--editor {
@@ -74,8 +76,8 @@ body {
     );
     background-image: radial-gradient(var(--ct-signal) 1.4px, transparent 1.8px);
     background-size: var(--ct-grid) var(--ct-grid);
-    background-position: calc(var(--spot) / 2 - var(--cx, 0px))
-      calc(var(--spot) / 2 - var(--cy, 0px));
+    background-position: calc(var(--spot) / 2 - var(--cx, 0px) - var(--gx, 0px))
+      calc(var(--spot) / 2 - var(--cy, 0px) - var(--gy, 0px));
     -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
     mask-image: radial-gradient(closest-side, #000, transparent);
   }
