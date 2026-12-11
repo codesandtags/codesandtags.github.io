@@ -22,13 +22,13 @@ export default function Hero() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <Image
-            src="/img/profile-v1.webp"
+            src="/img/profile-v4.webp"
             alt="Edwin Torres"
             width={192}
             height={192}
             className="mx-auto mb-6 sm:mb-8 w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover"
             placeholder="blur"
-            blurDataURL="/img/profile-v2-blur.webp"
+            blurDataURL="/img/profile-v4-blur.webp"
           />
 
           <p className="text-sm sm:text-base font-medium tracking-wide text-muted-foreground">

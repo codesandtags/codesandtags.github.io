@@ -44,13 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       tags,
       images: heroImage
         ? [{ url: heroImage, width: 1200, height: 630, alt: title }]
-        : [{ url: '/img/profile-v1.webp', width: 1200, height: 630 }],
+        : [{ url: '/img/profile-v4.webp', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: heroImage ? [heroImage] : ['/img/profile-v1.webp'],
+      images: heroImage ? [heroImage] : ['/img/profile-v4.webp'],
       creator: '@codesandtags',
     },
   }

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: '/',
     images: [
       {
-        url: '/img/profile-v1.webp',
+        url: '/img/profile-v4.webp',
         width: 1200,
         height: 630,
         alt: 'Edwin Torres, Principal Engineer',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     title: DEFAULT_TITLE,
     description: BRAND.description,
-    images: ['/img/profile-v1.webp'],
+    images: ['/img/profile-v4.webp'],
   },
 }
 

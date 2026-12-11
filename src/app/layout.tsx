@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: 'codesandtags',
     images: [
       {
-        url: '/img/profile-v1.webp',
+        url: '/img/profile-v4.webp',
         width: 1200,
         height: 630,
         alt: 'Edwin Torres, Principal Engineer',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: BRAND.description,
-    images: ['/img/profile-v1.webp'],
+    images: ['/img/profile-v4.webp'],
     creator: '@codesandtags',
   },
   robots: {
@@ -112,7 +112,7 @@ export default function RootLayout({
             name: 'Edwin Torres',
             alternateName: 'codesandtags',
             url: SITE_URL,
-            image: absoluteUrl('/img/profile-v1.webp'),
+            image: absoluteUrl('/img/profile-v4.webp'),
             description: BRAND.description,
             jobTitle: 'Principal Full-Stack Engineer',
             worksFor: {
