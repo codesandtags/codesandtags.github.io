@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/markdown'
+import { getAllResources } from '@/lib/resources'
 import { SITE_URL } from '@/config/site'
 
 export const dynamic = 'force-static'
@@ -45,6 +46,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/resources`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
   ]
 
   // Dynamic blog post routes
@@ -56,5 +63,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...postRoutes]
+  // Dynamic resource routes
+  const resources = await getAllResources()
+  const resourceRoutes: MetadataRoute.Sitemap = resources.map((resource) => ({
+    url: `${baseUrl}/resources/${resource.slug}`,
+    lastModified: new Date(
+      resource.frontmatter.updatedAt ?? resource.frontmatter.date
+    ),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...postRoutes, ...resourceRoutes]
 }

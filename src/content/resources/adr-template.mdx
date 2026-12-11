@@ -1,0 +1,52 @@
+---
+title: "Architecture Decision Record (ADR) Template"
+description: "A lightweight 1-page Markdown template to document architectural decisions right next to your code in Git — built for engineering teams and AI coding agents."
+category: "Template"
+format: "Markdown"
+date: "2026-12-10"
+tags:
+  - architecture
+  - adr
+  - documentation
+  - ai-agents
+featured: true
+draft: false
+downloadFile: "/resources/0001-adr-template.md"
+filename: "0001-adr-template.md"
+language: "markdown"
+---
+
+## Why keep ADRs in your repo?
+
+Code and `git blame` tell you **what** changed, never **why** a team made that trade-off. When the original author moves on, that context disappears and teams end up re-debating the same architecture choices every six months.
+
+An **Architecture Decision Record (ADR)**—popularized by Michael Nygard in 2011—solves this with a single 1-page Markdown file versioned alongside the code inside `docs/adr/`:
+
+```text
+docs/adr/
+├── 0001-use-postgresql.md
+├── 0002-micro-frontends-shell.md
+├── 0003-redis-caching-layer.md
+└── README.md
+```
+
+## The 4 blocks that matter
+
+1. **Status** — `Proposed`, `Accepted`, `Deprecated`, or `Superseded by ADR-XXXX`. Keep this accurate so nobody builds on outdated assumptions.
+2. **Context** — The factual constraints at the time: latency targets, budget, team skills, or deadlines.
+3. **Decision** — A clear, active-voice statement of what you chose and which main alternatives you rejected.
+4. **Consequences** — Both what gets easier *and* the negative trade-offs you consciously accepted.
+
+## The trade-off to watch out for
+
+ADRs now pull double duty: they accelerate onboarding for humans and give **AI coding agents** real architectural memory directly in the repository.
+
+The downside is maintenance discipline. If you document trivial choices—or leave old ADRs active without marking them `Superseded`—they turn into noise that misleads both engineers and AI agents.
+
+**Rule of thumb:** write an ADR only when someone is likely to ask *"why?"* in six months, or when reversing the decision would be expensive.
+
+## References
+
+- [Documenting Architecture Decisions — Michael Nygard (Cognitect, 2011)](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+- [Documenting architecture decisions — The GDS Way](https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html)
+- [ThoughtWorks Technology Radar — Techniques](https://www.thoughtworks.com/radar/techniques)

@@ -33,6 +33,12 @@ const menuItems: MenuItem[] = [
     isExternal: false,
   },
   {
+    name: 'Resources',
+    href: '/resources',
+    isVisible: true,
+    isExternal: false,
+  },
+  {
     name: 'Projects',
     href: '/projects',
     isVisible: true,
